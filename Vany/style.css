@@ -1,0 +1,293 @@
+/* 1. RESET Y GENERALES */
+* {
+    margin: 0; /* Elimina el margen predeterminado */
+    padding: 0; /* Elimina el relleno predeterminado */
+    box-sizing: border-box; /* Incluye el relleno y el borde en el ancho total */
+    font-family: 'Segoe UI', sans-serif; /* Establece la fuente de letras predeterminada */
+}
+
+/* 2. CABECERA (HEADER) */
+header {
+    background-color: black; /* Establece el fondo a negro */
+    color: white; /* Establece el texto a blanco */
+    padding: 12px 40px; /* Agrega relleno vertical y horizontal */
+}
+
+.barra-navegacion {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    justify-content: space-between; /* Distribuye los elementos horizontalmente con espacio entre ellos */
+    width: 100%; /* Utiliza el ancho total del contenedor */
+}
+
+.seccion-menu {
+    flex: 1; /* Utiliza el espacio restante en el contenedor */
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+}
+
+.parte-izquierda { 
+    gap: 40px; /* Agrega espacio entre los elementos */
+}
+
+.parte-centro { 
+    justify-content: center; /* Centra los elementos */
+}
+
+.parte-derecha { 
+    justify-content: flex-end; /* Distribuye los elementos horizontalmente con espacio entre ellos al lado derecho del contenedor */
+}
+
+/* 3. LOGO Y CATEGORÍAS */
+.imagen-logo {
+    height: 38px; /* Establece la altura de la imagen a 38px */
+    width: auto; /* El ancho de la imagen se ajusta automáticamente */
+}
+
+.menu-desplegable {
+    position: relative; /* significa: Muéveme, pero respeta mi espacio original porque despues volvere a ese espacio. */
+    padding: 8px 15px; /* Agrega relleno vertical y horizontal */
+    cursor: pointer; /* Cambia el cursor al puntero cuando se pasa por encima del elemento */
+    border-radius: 2px; /* Agrega redondeo al elemento */
+}
+
+.texto-menu {
+    color: white; /* Establece el texto a blanco */
+    font-weight: 500; /* Establece el grosor de la fuente a 500 */
+    font-size: 13.5px; /* Establece el tamaño de la fuente a 13.5px */
+    text-transform: uppercase; /* Convierte el texto a mayúsculas */
+}
+
+.menu-desplegable:hover {
+    background-color: #4a0000; /* Establece el fondo a un tono carmesi */
+    border: 1px solid white; /* Agrega un borde blanco */
+}
+
+/* 4. OPCIONES DEL MENÚ */
+.opciones-menu {
+    position: absolute; /* significa: Muéveme, pero respeta mi posicion original. */
+    top: 100%;  /* Establece la posición vertical a 100% del elemento padre osea ponte justo de bajo de categorias */
+    left: 0;  /* Establece la posición horizontal a 0 */
+    background-color: black; /* Establece el fondo a negro */
+    list-style: none; /* Elimina los puntos de lista predeterminados */
+    min-width: 180px; /* Establece el ancho mínimo a 180px */
+    border: 1px solid white; /* Agrega un borde blanco */
+    border-radius: 2px; /* Agrega redondeo al elemento */
+    margin-top: 5px; /* Agrega espacio superior entre los elementos */
+    z-index: 1000; /* Prioridad de capa: el número más alto se muestra al frente de todo */
+    opacity: 0; /* Opacidad: 0 significa invisible */
+    visibility: hidden; /* Oculta el elemento */
+    transition: opacity 0.5s, visibility 0.5s; /* Agrega transición para el cambio de opacidad y visibilidad */
+}
+
+.menu-desplegable:hover .opciones-menu {
+    opacity: 1; /* Opacidad: 1 significa visible */
+    visibility: visible; /* Muestra el elemento */
+}
+
+.opciones-menu li a {
+    color: white; /* Establece el texto a blanco */
+    text-decoration: none; /* Elimina el subrayado predeterminado */
+    display: block; /* Convierte el elemento en un ladrillo, se queda estatico como piedra, nadie lo quita de su sitio */
+    padding: 10px 15px; /* Agrega relleno vertical y horizontal */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+}
+
+.opciones-menu li a:hover {
+    background-color: #4a0000; /* Establece el fondo a un tono carmesi */
+}
+
+/* 5. BUSCADOR */
+.caja-buscador {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    background-color: white; /* Establece el fondo a blanco */
+    border-radius: 30px; /* Agrega redondeo al elemento */
+    padding: 2px 18px; /* Agrega relleno vertical y horizontal */
+    width: 100%; /* Utiliza el espacio restante en el contenedor */
+    max-width: 480px; /* Establece el ancho máximo a 480px */
+}
+
+.campo-buscar {
+    background: transparent; /* Establece el fondo a transparente */
+    border: none; /* Elimina el borde predeterminado */
+    color: black; /* Establece el texto a negro */
+    outline: none; /* Elimina el outline (contorno) predeterminado */
+    font-weight: 500; /* Establece el grosor de la fuente a 500 */
+    width: 100%; /* Utiliza el espacio restante en el contenedor */
+    padding: 5px 0; /* Agrega relleno vertical y horizontal */
+    font-size: 13.5px; /* Establece el tamaño de la fuente a 13.5px */  
+}
+
+.boton-buscar {
+    background: transparent; /* Establece el fondo a transparente */
+    border: none; /* Elimina el borde predeterminado */
+    cursor: pointer; /* Cambia el cursor al puntero cuando se pasa por encima del elemento */
+}
+
+.imagen-lupa {
+    width: 20px; /* Establece el ancho de la imagen a 20px */
+    height: 20px;   /* Establece la altura de la imagen a 20px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.imagen-lupa:hover { 
+    transform: scale(1.2); /* Escala la imagen a 1.2 veces su tamaño original */
+}
+
+/* 6. ICONOS DE USUARIO */
+.iconos-usuario {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    gap: 25px; /* Agrega espacio entre los elementos */
+}
+
+.icono-perfil { 
+    width: 44px; /* Establece el ancho de la imagen a 44px */
+    height: 44px;   /* Establece la altura de la imagen a 44px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.icono-carrito { 
+    width: 34px; /* Establece el ancho de la imagen a 34px */
+    height: 34px;   /* Establece la altura de la imagen a 34px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.icono-perfil:hover { 
+    transform: scale(1.2); /* Escala la imagen a 1.2 veces su tamaño original */
+}
+
+.icono-carrito:hover { 
+    transform: scale(1.2); /* Escala la imagen a 1.2 veces su tamaño original */
+}
+
+/* 7. ANUNCIO Y BANNER */
+.barra-anuncio {
+    background-color: #3a0207; /* Establece el fondo a un tono carmesi */
+    color: white; /* Establece el texto a blanco */
+    text-align: center; /* Centra el texto horizontalmente */
+    padding: 10px 0; /* Agrega relleno vertical y horizontal */
+    font-weight: bold; /* Establece el grosor de la fuente a bold (osea negra xd) */
+    text-transform: uppercase; /* Convierte todo el texto a mayúsculas */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+    letter-spacing: 1px; /* Agrega espacio entre las letras */
+}
+
+.seccion-banner {
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+}
+
+.imagen-banner {
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+    height: 600px; /* Establece la altura de la imagen a 600px */
+    background-color: #f4f4f4; /* Establece el fondo a un tono gris */
+    background-image: url('banner-principal.png'); /* Establece la imagen de fondo a banner-principal.png */
+    background-size: cover; /* hace que la imagen llena toda la caja sin dejar huecos vacíos. */
+    background-position: center; /* Centra la imagen de fondo */
+    transition: filter 0.3s ease; /* es el efecto de "cámara lenta" para que el cambio no sea brusco. */
+}
+
+.imagen-banner:hover {
+    filter: brightness(0.9); /* Aumenta el brillo de la imagen a 0.9 */
+}
+
+/* 8. PRODUCTOS DESTACADOS */
+.seccion-productos {
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+    padding: 50px 0; /* Agrega relleno vertical y horizontal */
+    background-color: white; /* Establece el fondo a blanco */
+}
+
+.titulo-seccion {
+    text-align: center; /* Centra el texto horizontalmente */
+    font-size: 24px; /* Establece el tamaño de la fuente a 24px */
+    font-weight: bold; /* Establece el grosor de la fuente a bold (osea negra xd) */
+    margin-bottom: 30px; /* Agrega espacio entre el título y los productos osea da espacio hacia abajo (bottom = abajo) */
+    letter-spacing: 1px; /* Agrega espacio entre las letras */
+    text-transform: uppercase; /* Convierte todo el texto a mayúsculas */
+}
+
+.fila-productos {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+    padding: 0 10px; /* Agrega relleno horizontal */
+    gap: 10px; /* Agrega espacio entre los elementos */
+    margin-bottom: 10px; /* Agrega espacio entre las filas osea fila 1 arriba y fila 2 abajo */
+}
+
+
+.fila-productos a {
+    flex: 1; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+    display: block; /* Convierte el elemento en un bloque para que ocupe todo el espacio disponible */
+}
+
+.fila-productos img {
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+    height: auto;  /* Ten la altura que necesitas según lo que tengas adentro" . */
+    display: block; /* Convierte el elemento en un bloque para que ocupe todo el espacio disponible */
+    object-fit: cover; /* Hace que la imagen llena toda la caja sin dejar huecos vacíos. */
+    transition: opacity 0.3s ease; /* hace que un elemento aparezca o desaparezca suavemente como un fantasma. */
+}
+
+.fila-productos a:hover img {
+    opacity: 0.7; /* Reducir la opacidad de la imagen al pasar el ratón encima */
+}
+
+/* 9. PIE DE PÁGINA (FOOTER) */
+footer {
+    background-color: black; /* Establece el fondo a negro */
+    color: white; /* Establece el texto a blanco */
+    padding: 40px 20px; /* Agrega relleno vertical y horizontal */
+    margin-top: 50px; /* empuja el elemento hacia abajo alejándolo de lo que tiene arriba. */
+}
+
+.contenedor-pie {
+    max-width: 1200px; /* Establece un tope o límite al ancho de la caja. */
+    margin: 0 auto; /* Indica que arriba y abajo no quieres nada de espacio extra. */ 
+    display: flex; /* Utiliza flexbox para organizar los elementos verticalmente osea uno debajo del otro. */
+    flex-direction: column; /* Organiza los elementos verticalmente */
+    align-items: center; /* Centra los elementos horizontalmente */
+    gap: 25px; /* Agrega espacio entre los elementos */
+    text-align: center; /* Centra el texto p */
+}
+
+.logo-pie {
+    height: 50px; /* Establece la altura de la imagen a 50px */
+    width: auto; /* Ten el ancho que necesitas según lo que tengas adentro" . */
+}
+
+.enlaces-pie {
+    list-style: none; /* Elimina los puntos de lista */
+    padding: 0; /* Elimina el relleno horizontal */
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    flex-wrap: wrap; /* Si no caben en una fila, los elementos saltan a la siguiente */
+    justify-content: center; /* Centra los elementos */
+    gap: 30px; /* Agrega espacio entre los elementos */
+}
+
+.enlaces-pie li a {
+    color: white; /* Establece el texto a blanco */
+    text-decoration: none; /* Elimina el subrayado */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+    text-transform: uppercase; /* Convierte todo el texto a mayúsculas */
+    letter-spacing: 1px; /* Agrega espacio entre las letras */
+    transition: color 0.3s; /* Hace que el cambio de color del texto sea suave y no de golpe */
+}
+
+.enlaces-pie li a:hover {
+    color: #4a0000; /* Establece el texto a carmesi */
+}
+
+
+.contacto-pie {
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+    line-height: 1.6; /* Aumenta el espacio entre renglones para que el texto sea fácil de leer */
+    border-top: 1px solid #333; /* dibuja una línea justo arriba del elemento para separarlo visualmente del resto. */
+    padding-top: 20px; /* Crea espacio hacia adentro para que el contenido no pegue con el techo */
+    width: 100%; /* Utiliza el espacio restante en el contenedor osea todo el espacio del contenedor*/
+}
+
+.contacto-pie p {
+    margin: 5px 0; /* Agrega espacio entre los párrafos */
+}

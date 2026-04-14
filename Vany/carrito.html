@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito / Vany</title>
+    <link rel="stylesheet" href="carrito.css">
+</head>
+<body>
+    <header>
+        <nav class="barra-navegacion">
+            
+            <div class="seccion-menu parte-izquierda">
+                <div>
+                    <a href="index.html">
+                        <img src="./iconos/logo-v-removebg.png" alt="Vany Logo" class="imagen-logo">
+                    </a>
+                </div>
+                <div class="menu-desplegable">
+                    <p class="texto-menu">☰ CATEGORÍAS</p>
+                    <ul class="opciones-menu">
+                        <li><a href="catalogo-mujer.html">Mujer</a></li>
+                        <li><a href="catalogo-hombre.html">Hombre</a></li>
+                        <li><a href="catalogo-zapatillas.html">Zapatillas</a></li>
+                        <li><a href="catalogo-liquidaciones.html">Liquidaciones</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="seccion-menu parte-centro">
+                <div class="caja-buscador">
+                    <input type="text" placeholder="Buscar productos..." class="campo-buscar">
+                    <button class="boton-buscar">
+                        <img src="./iconos/lupa-icon.png" alt="Buscar" class="imagen-lupa">
+                    </button>
+                </div>
+            </div>
+
+            <div class="seccion-menu parte-derecha">
+                <div class="iconos-usuario">
+                    <a href="perfil.html">
+                        <img src="./iconos/perfil-icon.png" alt="Perfil" class="icono-perfil">
+                    </a>
+                    <a href="carrito.html">
+                        <img src="./iconos/carrito-icon.png" alt="Carrito" class="icono-carrito">
+                    </a>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección de carrito vacío -->
+        <div class="caja-vacia">
+            <h2>Tu carrito está vacío</h2>
+            <p>¡No pierdas la oportunidad de estrenar algo increíble hoy!</p>
+            <a href="index.html" class="boton-vany">Explorar Catálogo</a>
+        </div>
+
+        
+
+        <!-- Recomendaciones de productos -->
+        <section class="seccion-recomendados">
+            <h2>Recomendados para ti</h2>
+            <div class="lista-productos">
+                <div class="tarjeta-producto">
+                    <img src="./productos/p1m.jpeg" alt="Polo Mujer" class="imagen-producto">
+                    <h4>Polo Casual Mujer</h4>
+                    <p>S/ 49.90</p>
+                    <button class="boton-agregar">Añadir al carrito</button>
+                </div>
+                <div class="tarjeta-producto">
+                    <img src="./productos/p1h.jpeg" alt="Polo Hombre" class="imagen-producto">
+                    <h4>Polo Casual Hombre</h4>
+                    <p>S/ 59.90</p>
+                    <button class="boton-agregar">Añadir al carrito</button>
+                </div>
+                <div class="tarjeta-producto">
+                    <img src="./productos/p1z.jpeg" alt="Zapatillas" class="imagen-producto">
+                    <h4>Zapatillas Urbanas</h4>
+                    <p>S/ 189.00</p>
+                    <button class="boton-agregar">Añadir al carrito</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenedor-pie">
+            <img src="./iconos/logo-v-removebg.png" alt="Vany Logo" class="logo-pie">
+            <ul class="enlaces-pie">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo-mujer.html">Mujer</a></li>
+                <li><a href="catalogo-hombre.html">Hombre</a></li>
+                <li><a href="catalogo-zapatillas.html">Zapatillas</a></li>
+                <li><a href="catalogo-liquidaciones.html">Liquidaciones</a></li>
+            </ul>
+            <div class="contacto-pie">
+                <p>Comunícate con nosotros en:</p>
+                <p>Correo: valeskacastroacosta2008@gmail.com | Teléfono: +51 901 863 697</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

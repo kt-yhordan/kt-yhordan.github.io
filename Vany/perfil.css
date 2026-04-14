@@ -1,0 +1,294 @@
+/* 1. RESET Y GENERALES */
+* {
+    margin: 0; /* Elimina el margen predeterminado xd */
+    padding: 0; /* Elimina el relleno predeterminado */
+    box-sizing: border-box; /* Incluye el relleno y el borde en el ancho total */
+    font-family: 'Segoe UI', sans-serif; /* Establece la fuente de letras predeterminada */
+}
+
+/* 2. CABECERA (HEADER) */
+header {
+    background-color: black; /* Establece el fondo a negro */
+    padding: 12px 40px; /* Agrega relleno vertical y horizontal */
+}
+
+.barra-navegacion {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    justify-content: space-between; /* Distribuye los elementos horizontalmente con espacio entre ellos */
+    width: 100%; /* Utiliza el ancho total del contenedor */
+}
+
+.seccion-menu {
+    flex: 1; /* Utiliza el espacio restante en el contenedor */
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+}
+
+.parte-izquierda { gap: 40px; } /* Agrega espacio entre los elementos */
+.parte-centro { justify-content: center; } /* Centra los elementos */
+.parte-derecha { justify-content: flex-end; } /* Distribuye los elementos horizontalmente con espacio entre ellos al lado derecho del contenedor */
+
+.imagen-logo {
+    height: 38px; /* Establece la altura de la imagen a 38px */
+    width: auto; /* El ancho de la imagen se ajusta automáticamente */
+}
+
+/* 3. CATEGORÍAS */
+.menu-desplegable {
+    position: relative; /* significa: Muéveme, pero respeta mi espacio original porque despues volvere a ese espacio. */
+    padding: 8px 15px; /* Agrega relleno vertical y horizontal */
+    cursor: pointer; /* Cambia el cursor al puntero cuando se pasa por encima del elemento */
+    border-radius: 2px; /* Agrega redondeo al elemento */
+    transition: background-color 0.3s; /* es el efecto de "cámara lenta" para que el cambio no sea brusco. */
+}
+
+.texto-menu {
+    color: white; /* Establece el texto a blanco */
+    font-weight: 500; /* Establece el grosor de la fuente a 500 */
+    font-size: 13.5px; /* Establece el tamaño de la fuente a 13.5px */
+    text-transform: uppercase; /* Convierte el texto a mayúsculas */
+}
+
+.menu-desplegable:hover {
+    background-color: #4a0000; /* Establece el fondo a un tono carmesi */
+    border: 1px solid white; /* Agrega un borde blanco */
+}
+
+.opciones-menu {
+    position: absolute; /* significa: Muéveme, pero respeta mi posicion original. */
+    top: 100%; /* Establece la posición vertical a 100% del elemento padre osea ponte justo de bajo de categorias */
+    left: 0; /* Establece la posición horizontal a 0 */
+    background-color: black; /* Establece el fondo a negro */
+    list-style: none; /* Elimina los puntos de lista predeterminados */
+    min-width: 180px; /* Establece el ancho mínimo a 180px */
+    border: 1px solid white; /* Agrega un borde blanco */
+    border-radius: 2px; /* Agrega redondeo al elemento */
+    margin-top: 5px; /* Agrega espacio superior entre los elementos */
+    z-index: 1000; /* Prioridad de capa: el número más alto se muestra al frente de todo */
+    opacity: 0; /* Opacidad: 0 significa invisible */
+    visibility: hidden; /* Oculta el elemento */
+    transition: opacity 0.5s, visibility 0.5s; /* Agrega transición para el cambio de opacidad y visibilidad */
+}
+
+.menu-desplegable:hover .opciones-menu {
+    opacity: 1; /* Opacidad: 1 significa visible */
+    visibility: visible; /* Muestra el elemento */
+}
+
+.opciones-menu li a {
+    color: white; /* Establece el texto a blanco */
+    text-decoration: none; /* Elimina el subrayado predeterminado */
+    display: block; /* Convierte el elemento en un ladrillo, se queda estatico como piedra, nadie lo quita de su sitio */
+    padding: 10px 15px; /* Agrega relleno vertical y horizontal */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+}
+
+.opciones-menu li a:hover {
+    background-color: #4a0000; /* Establece el fondo a un tono carmesi */
+}
+
+/* 4. BUSCADOR */
+.caja-buscador {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    background-color: white; /* Establece el fondo a blanco */
+    border-radius: 30px; /* Agrega redondeo al elemento */
+    padding: 2px 18px; /* Agrega relleno vertical y horizontal */
+    width: 100%; /* Utiliza el ancho total del contenedor */
+    max-width: 480px; /* Establece el ancho máximo a 480px */
+}
+
+.campo-buscar {
+    background: transparent; /* Establece el fondo a transparente */
+    border: none; /* Elimina el borde predeterminado */
+    color: black; /* Establece el texto a negro */
+    outline: none; /* Elimina el outline (contorno) predeterminado */
+    font-weight: 500; /* Establece el grosor de la fuente a 500 */
+    width: 100%; /* Utiliza el espacio restante en el contenedor */
+    padding: 5px 0; /* Agrega relleno vertical y horizontal */
+    font-size: 13.5px; /* Establece el tamaño de la fuente a 13.5px */
+}
+
+.boton-buscar {
+    background: transparent; /* Establece el fondo a transparente */
+    border: none; /* Elimina el borde predeterminado */
+    cursor: pointer; /* Cambia el cursor al puntero cuando se pasa por encima del elemento */
+}
+
+.imagen-lupa {
+    width: 20px; /* Establece el ancho de la imagen a 20px */
+    height: 20px; /* Establece la altura de la imagen a 20px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.imagen-lupa:hover { 
+    transform: scale(1.2); /* Escala la imagen a 1.2 veces su tamaño original */
+}
+
+/* 5. ICONOS USUARIO */
+.iconos-usuario {
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    align-items: center; /* Centra los elementos */
+    gap: 25px; /* Agrega espacio entre los elementos */
+}
+
+.icono-perfil { 
+    width: 44px; /* Establece el ancho de la imagen a 44px */
+    height: 44px; /* Establece la altura de la imagen a 44px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.icono-carrito { 
+    width: 34px; /* Establece el ancho de la imagen a 34px */
+    height: 34px; /* Establece la altura de la imagen a 34px */
+    transition: transform 0.3s ease; /* Agrega transición para el cambio de transform */
+}
+
+.icono-perfil:hover, .icono-carrito:hover { 
+    transform: scale(1.2); /* Escala la imagen a 1.2 veces su tamaño original */
+}
+
+/* 6. DISEÑO DE PERFIL */
+main {
+    min-height: 60vh; /* Establece la altura mínima al 60% de la altura de la ventana */
+    display: flex; /* Utiliza flexbox para organizar los elementos horizontalmente osea uno al lado del otro. */
+    flex-direction: column; /* Organiza los elementos en una columna xd */
+    align-items: center; /* Centra los elementos */
+    justify-content: center; /* Centra los elementos */
+    padding: 50px 20px; /* Agrega relleno vertical y horizontal */
+}
+
+.caja-login {
+    background-color: #f9f9f9; /* Establece el fondo a un tono gris muy claro */
+    padding: 40px; /* Agrega relleno vertical y horizontal */
+    border-radius: 8px; /* Agrega redondeo al elemento */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Agrega una sombra al elemento para que se vea con relieve */
+    width: 100%; /* Utiliza el ancho total del contenedor */
+    max-width: 400px; /* Establece el ancho máximo a 400px */
+    text-align: center; /* Centra el texto horizontalmente */
+}
+
+.caja-login h2 {
+    margin-bottom: 30px; /* Agrega espacio inferior entre los elementos */
+    font-size: 24px; /* Establece el tamaño de la fuente a 24px */
+    color: #333; /* Establece el texto a un tono gris oscuro */
+    text-transform: uppercase; /* Convierte el texto a mayúsculas */
+    letter-spacing: 1px; /* Agrega espacio entre las letras */
+}
+
+.grupo-campo {
+    margin-bottom: 20px; /* Agrega espacio inferior entre los elementos */
+    text-align: left; /* Alinea el texto a la izquierda */
+}
+
+.grupo-campo label {
+    display: block; /* Convierte el elemento en un ladrillo estatico xd */
+    margin-bottom: 8px; /* Agrega espacio inferior entre los elementos */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+    font-weight: 600; /* Establece el grosor de la fuente a 600 */
+    color: #555; /* Establece el texto a un tono gris */
+}
+
+.grupo-campo input {
+    width: 100%; /* Utiliza el ancho total del contenedor */
+    padding: 12px 15px; /* Agrega relleno vertical y horizontal */
+    border: 1px solid #ddd; /* Agrega un borde gris claro */
+    border-radius: 4px; /* Agrega redondeo al elemento */
+    font-size: 14px; /* Establece el tamaño de la fuente a 14px */
+    outline: none; /* Elimina el outline (contorno) predeterminado */
+    transition: border-color 0.3s; /* es el efecto de "cámara lenta" para que el cambio no sea brusco. */
+}
+
+.grupo-campo input:focus { 
+    border-color: #4a0000; 
+}
+
+.boton-ingresar {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a0000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-ingresar:hover { 
+    background-color: #330000; 
+}
+
+.boton-ingresar:active { 
+    transform: scale(0.95);
+}
+
+
+
+.pie-login {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #777;
+}
+
+.pie-login a {
+    color: #4a0000;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pie-login a:hover { 
+    text-decoration: underline; 
+}
+
+/* 7. PIE DE PÁGINA (FOOTER) */
+footer {
+    background-color: black;
+    color: white;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.contenedor-pie {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+.logo-pie { 
+    height: 50px; 
+    width: auto; 
+}
+
+.enlaces-pie {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.enlaces-pie li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.enlaces-pie li a:hover { 
+    text-decoration: underline; 
+}
+
+.contacto-pie { 
+    font-size: 14px; 
+    line-height: 1.6; 
+}
